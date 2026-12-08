@@ -110,12 +110,14 @@ function build(){
   }
   const icn=(href,src,alt)=>`<a href="${href}" style="text-decoration:none"><img src="${A(src)}" width="16" height="16" alt="${alt}" align="absmiddle" style="border:0;vertical-align:middle"></a>`;
   const icd=(href,src,alt)=>`<td width="22" height="22" style="width:22px;height:22px;padding:0;vertical-align:middle"><a href="${href}" style="text-decoration:none"><img src="${A(src)}" width="16" height="16" alt="${alt}" style="display:block;border:0;width:16px;height:16px"></a></td>`;
-  const h247=`<table ${T} style="border-collapse:collapse"><tr>${icd('tel:+971528641667','icons/phone.png','Call')}${icd('https://wa.me/971528641667','icons/whatsapp.png','WhatsApp')}<td height="22" style="padding:0 0 0 4px;height:22px;line-height:22px;mso-line-height-rule:exactly;vertical-align:middle;font-family:${F};font-size:12.5px;color:${INK};white-space:nowrap">${link('tel:+971528641667','+971 52 864 1667')}</td></tr></table>`;
+  const h247=`<table ${T} style="border-collapse:collapse"><tr>${icd('tel:+971528641667','icons/phone.png','Call')}<td height="22" style="padding:0 0 0 4px;height:22px;line-height:22px;mso-line-height-rule:exactly;vertical-align:middle;font-family:${F};font-size:12.5px;color:${INK};white-space:nowrap">${link('tel:+971528641667','+971 52 864 1667')}</td></tr></table>`;
   const KW=[58,48], VW=[178,190];
   const K=(k,j)=>`<td width="${KW[j]}" style="width:${KW[j]}px;font-family:${M};font-size:9.5px;font-weight:500;letter-spacing:1px;color:${G};padding:0 6px 0 0;height:22px;line-height:22px;mso-line-height-rule:exactly;white-space:nowrap;vertical-align:middle">${k}</td>`;
   const V=(v,j,span)=>`<td${span?' colspan="3"':` width="${VW[j]}"`} style="${span?'':`width:${VW[j]}px;`}font-family:${F};font-size:12.5px;color:${INK};padding:0 10px 0 0;height:22px;line-height:22px;mso-line-height-rule:exactly;white-space:nowrap;vertical-align:middle">${v}</td>`;
   const cells=[];
-  if(m) cells.push(['MOBILE',link('tel:'+tel(m),esc(m))]);
+  const wa=s=>{let d=s.replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='971'+d.slice(1);if(d.length===9&&d.startsWith('5'))d='971'+d;return d;};
+  const hMob=m?`<table ${T} style="border-collapse:collapse"><tr>${icd('https://wa.me/'+wa(m),'icons/whatsapp.png','WhatsApp')}<td height="22" style="padding:0 0 0 4px;height:22px;line-height:22px;mso-line-height-rule:exactly;vertical-align:middle;font-family:${F};font-size:12.5px;color:${INK};white-space:nowrap">${link('tel:'+tel(m),esc(m))}</td></tr></table>`:'';
+  if(m) cells.push(['MOBILE',hMob]);
   cells.push(['OFFICE',link('tel:+97142637073','+971 4 263 7073')]);
   if(e) cells.push(['EMAIL',link('mailto:'+esc(e),esc(e))]);
   cells.push(['WEB',link('https://www.sancouae.com','sancouae.com')]);
