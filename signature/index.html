@@ -46,14 +46,12 @@ h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;font-weight:600;margin:8
       <div class="f"><label for="tt">Job title</label><input id="tt" value="" placeholder="Your job title"></div>
       <div class="f"><label for="mb">Mobile</label><input id="mb" value="" placeholder="+971 5x xxx xxxx" inputmode="tel"></div>
       <div class="f"><label for="em">Email</label><input id="em" value="" placeholder="name@sancouae.com" inputmode="email"></div>
-      <p class="lab" style="margin:6px 0 0">Version</p>
-      <div class="seg" role="group" aria-label="Signature version"><button id="vF" aria-pressed="true">Full · new emails</button><button id="vC" aria-pressed="false">Compact · replies</button></div>
       <button class="btn" id="copy">Copy signature</button>
       <div class="msg" id="msg" role="status"></div>
       <ul class="note">
         <li><strong>Outlook:</strong> File › Options › Mail › Signatures › New, then paste.</li>
         <li><strong>Gmail:</strong> Settings › See all settings › Signature, then paste.</li>
-        <li>The logos, icons and QR code load from sancouae.com/email, so keep that folder and its files in place.</li>
+        <li>The logos, icons and QR code load from the Sanco profile site, so the signature stays small and always up to date.</li>
       </ul>
     </div>
 
@@ -150,7 +148,6 @@ const sig=document.getElementById('sig'), msg=document.getElementById('msg');
 const nm=document.getElementById('nm'),tt=document.getElementById('tt'),mb=document.getElementById('mb'),em=document.getElementById('em');
 function render(){sig.innerHTML=build();}
 [nm,tt,mb,em].forEach(i=>i.addEventListener('input',render));
-[['vF','F'],['vC','C']].forEach(([id,v])=>document.getElementById(id).addEventListener('click',()=>{ver=v;document.getElementById('vF').setAttribute('aria-pressed',v==='F');document.getElementById('vC').setAttribute('aria-pressed',v==='C');render();}));
 document.getElementById('copy').addEventListener('click',async()=>{
   HOSTED=true; const html=build(); HOSTED=false;
   try{
